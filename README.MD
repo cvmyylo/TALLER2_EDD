@@ -13,7 +13,7 @@ El proyecto modela un grafo dirigido de **4.604 artículos** y **119.882 enlaces
 
 ## Estructura del Repositorio
 
-```text
+
 ├── Grafo.h                 # Clase base abstracta (interfaz común del grafo)
 ├── ListaAdyacencia.h/.cpp  # Representación mediante listas de adyacencia
 ├── ListaArcos.h/.cpp       # Representación mediante lista de aristas
