@@ -1,72 +1,29 @@
-# Reproductor de Música Avanzado (C++) - Taller 2 EDD
+# Wikiracing — Búsqueda de Caminos en Grafos (Taller 3)
 
-**Integrantes del Equipo:** 
+Implementación en C++11 de un motor de búsqueda de caminos entre artículos de Wikipedia (*Wikiracing*) utilizando distintos algoritmos de recorrido y representaciones de grafos bajo principios de Programación Orientada a Objetos (POO).
 
-Camilo Montalván  (Integración de funciones y estructuras de datos en el Main, Persistencia de Datos y Controlador) @cvmyylo
+## Autores
+* Vicente Rojas Lillo
+* Emiliano Toro
 
-Vicente Cárdenas (Estructuras de Búsqueda - Árbol Trie) @DarthDipper
+## Resumen del Trabajo
+El proyecto modela un grafo dirigido de **4.604 artículos** y **119.882 enlaces** a partir de `articulos.txt` y `enlaces.txt`. Mediante herencia y polimorfismo sobre la clase base abstracta `Grafo`, se implementan tres representaciones en memoria—`ListaAdyacencia`, `ListaArcos` y `MatrizAdyacencia`—y se evalúan los algoritmos **BFS** (camino mínimo en número de clics) y **DFS** (recorrido en profundidad), midiendo tiempos de carga y búsqueda en milisegundos junto con el consumo de memoria RAM.
 
-Vicente Rojas (Estructuras de Ranking - Árboles Heap y AVL) @vicenterojas05-beep
+---
 
-## Descripción del Proyecto
-Este proyecto es la segunda iteración de un reproductor de música interactivo en consola desarrollado en C++. Extiende la versión base incorporando estructuras de datos arbóreas avanzadas (Trie, Max-Heap y AVL). Estas estructuras permiten búsquedas ultrarrápidas de strings por subcadenas y generación de rankings (Top 10) en tiempo real, manteniendo la persistencia del estado y el conteo de reproducciones entre sesiones.
+## Estructura del Repositorio
 
-## Estructura y Arquitectura
-El proyecto está modularizado para mantener un código limpio y escalable:
+```text
+├── Grafo.h                 # Clase base abstracta (interfaz común del grafo)
+├── ListaAdyacencia.h/.cpp  # Representación mediante listas de adyacencia
+├── ListaArcos.h/.cpp       # Representación mediante lista de aristas
+├── MatrizAdyacencia.h/.cpp # Representación mediante matriz V x V
+├── Busquedas.h/.cpp        # Algoritmos BFS, DFS y estructura ResultadoBusqueda
+├── main.cpp                # Interfaz experimental, medición de tiempos y flujo principal
+├── articulos.txt           # Listado de artículos (nodos)
+└── enlaces.txt             # Listado de enlaces dirigidos (aristas)
 
-*   `classes/`: Contiene el modelo de datos (`Cancion`).
+## Compilación y ejecucion
+g++ -std=c++11 -O2 -Wall -Wextra main.cpp Busquedas.cpp ListaAdyacencia.cpp ListaArcos.cpp MatrizAdyacencia.cpp -o wiki
 
-*   `data_structures/`: Contiene la implementación manual de los nodos (`Nodo`) y la estructuras de datos definidas como (`ArbolTrie`), (`ListaDobleEnlazada`), (`MaxHeapArtistas`) y (`MaxHeapCanciones`).
-
-*   `core/`: Contiene la lógica de negocio (`GestorArchivos` para la lectura del TXT y `ControladorReproductor` para la lógica de reproducción y persistencia).
-
-*   `music_source.txt`: Base de datos inicial con el listado de canciones disponibles.
-
-*   `status.cfg`: Archivo generado automáticamente para guardar el estado de la reproducción entre sesiones.
-
-Funcionalidades Implementadas
-* `W`: Reproducir / Pausar.
-
-* `Q / E`: Saltar a pista Anterior / Siguiente.
-
-* `S / R`: Control de modo Aleatorio y modos de Repetición (Una/Todas).
-
-* `A`: Ver la cola de la lista de reproducción actual.
-
-* `L`: Ver la biblioteca global completa.
-
-* `N / D`: Agregar una nueva canción al sistema o Eliminarla por ID.
-
-* `F`: Búsqueda inteligente de canciones o artistas mediante la inserción de texto. Utiliza un Árbol Trie para buscar coincidencias por subcadena de forma eficiente.
-
-* `T`: Visualización de Rankings. Emplea árboles Max-Heap para extraer en orden de mayor a menor las 10 canciones y los 10 artistas más escuchados. Las canciones de cada artista se mantienen en estricto orden alfabético usando un Árbol AVL.
-
-* `X`: Guarda la sesión actual (status.cfg) y los contadores de reproducciones (song_ranking.txt).
-
-## Arquitectura y Diagrama de Clases (UML)
-
-A continuación se detalla la arquitectura del sistema en una imagen de un diagrama de clases UML.
-
-![Diagrama de Clases UML del Reproductor](diagrama_clases.png)
-
-## Instrucciones de Compilación y Ejecución
-Para compilar en Windows, se recomienda utilizar Git Bash, el terminal integrado de VS Code, o tener un entorno como MinGW/MSYS2 configurado en las variables de entorno.
-
-1. Abre tu terminal en la raíz del proyecto.
-
-2. Ejecuta el comando de limpieza por seguridad:
-make clean
-(Nota: Si utilizas MinGW en CMD clásico, es posible que el comando que debas usar sea mingw32-make clean)
-
-3. Compila el proyecto completo:
-make
-
-4. Ejecuta el reproductor generado:
-reproductor.exe
-(O ./reproductor.exe si te encuentras utilizando Git Bash)
-
-```bash
-make clean 
-make
-reproductor.exe
-```
+./wiki
