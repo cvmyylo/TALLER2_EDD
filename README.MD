@@ -22,8 +22,8 @@ El proyecto modela un grafo dirigido de **4.604 artículos** y **119.882 enlaces
 ├── main.cpp                # Interfaz experimental, medición de tiempos y flujo principal
 ├── articulos.txt           # Listado de artículos (nodos)
 └── enlaces.txt             # Listado de enlaces dirigidos (aristas)
-
+---
 ## Compilación y ejecucion
-g++ -std=c++11 -O2 -Wall -Wextra main.cpp Busquedas.cpp ListaAdyacencia.cpp ListaArcos.cpp MatrizAdyacencia.cpp -o wiki
+g++ -std=c++11 -O2 -Wall -Wextra main.cpp Busquedas.cpp ListaAdyacencia.cpp ListaArcos.cpp MatrizAdyacencia.cpp -o wikiracing
 
-./wiki
+./wikiracing
